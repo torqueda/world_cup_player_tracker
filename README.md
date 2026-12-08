@@ -2,7 +2,7 @@
 
 - **Problem:** the 2026 World Cup had 1,248 players from 48 squads, spread across hundreds of clubs, and I could not find an open dataset that tied each player to a verified identity, a club, a location and their tournament record.
 - **Approach:** a relational dataset built from FIFA, Wikipedia, Wikidata and Transfermarkt with stable IDs, a data contract and identity tests against a second source, published as a static site; plus Elo ratings rebuilt from every international since 1872 and an ordered-logit match forecast.
-- **How it was measured:** the forecast scored a ranked probability score of 0.160 on the 104 matches (95% interval 0.137–0.185), against 0.237 for a forecast that knows only the draw rate. The dataset's checks are 165 tests in CI, including one that rebuilds every analysis output from the code and data.
+- **How it was measured:** tested on four World Cups (2014, 2018, 2022 and 2026; 296 matches), each forecast by a model trained only on earlier matches, the forecast scored a ranked probability score of 0.190 (95% interval 0.175–0.207), against 0.238 for a forecast that knows only the draw rate. 2026 alone scored 0.160. The dataset's checks are 167 tests in CI, including one that rebuilds every analysis output from the code and data.
 - **Live site:** https://worldcupplayertracker.netlify.app/ · **Models explained:** [docs/MODELS.md](docs/MODELS.md)
 
 This repository holds a structured dataset of the 2026 FIFA World Cup and the public site built on it, https://worldcupplayertracker.netlify.app/. The dataset tracks players, national teams, clubs at call-up, club locations, matches, statistics, coaches, match officials, sources, and change history.
@@ -68,6 +68,7 @@ Limitations are explicit in the UI and selectors: no values are fabricated or in
 | `market_values.py` | `market_values_2026.json`, `data/raw/transfermarkt_wc2026_snapshot.csv` | Links each player in the final squads to Transfermarkt on birth date, name, citizenship and club, and takes the last market value set before the tournament |
 | `win_factors.py` | `win_factors_2026.json` | Relates squad age, caps, the share of the squad at big-five league clubs, squad market value, Elo and playing at home to results, match by match and team by team |
 | `photo_correlates.py` | `photo_correlates_2026.json` | Which traits go with a player having a Wikimedia Commons photo, by logistic regression, with and without market value |
+| `forecast_backtest.py` | `forecast_backtest.json`, `forecast_calibration_pooled.svg` | Tests the forecast model on the 2014, 2018, 2022 and 2026 World Cups, each with a model trained only on earlier matches: scores against both baselines per tournament and pooled, pooled calibration, and a walk-forward recalibration test |
 
 `ordered_logit.py` holds the win, draw and loss model and the scoring rules, and `analysis_data.py` the shared inputs. [docs/MODELS.md](docs/MODELS.md) explains every model: how it is set up, what data goes in and why, the results, and how to read them. [notebooks/ordered_logit_from_scratch.ipynb](notebooks/ordered_logit_from_scratch.ipynb) re-derives the forecast model by hand in numpy and scipy and reproduces the published coefficients (install `requirements-notebook.txt` to run it). Results come from [martj42/international_results](https://github.com/martj42/international_results) (CC0), kept as a snapshot trimmed to the 2026 final in `data/raw/martj42_results_snapshot.csv.gz`, so the outputs do not move when the upstream file grows. Market values come from [dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (CC0), whose valuations end on 2026-06-12. Its full tables are large, so only the linked values are committed, in `data/raw/transfermarkt_wc2026_snapshot.csv`; rerun `market_values.py` with its `players.csv.gz` and `player_valuations.csv.gz` only when the squads change. Run the other scripts in this order after regenerating the exports:
 
@@ -76,7 +77,12 @@ Limitations are explicit in the UI and selectors: no values are fabricated or in
 .venv/bin/python scripts/analysis/team_strength.py
 .venv/bin/python scripts/analysis/win_factors.py
 .venv/bin/python scripts/analysis/photo_correlates.py
+.venv/bin/python scripts/analysis/forecast_backtest.py
 ```
+
+Tested on four World Cups, the forecast model beats both baselines on each and pooled (RPS 0.190 against 0.238 over 296 matches; per-tournament table in [docs/MODELS.md](docs/MODELS.md)). Its forecasts near 50% came true six times in ten across the four tournaments, mostly because it expects more draws than World Cups produce. A correction fitted on earlier World Cups did not improve forecasts of later ones, so the model was left unchanged.
+
+![Calibration of the match forecasts over four World Cups](data/processed/analysis/forecast_calibration_pooled.svg)
 
 The forecasts are a model's, not betting odds or an official rating, and the other two analyses are associations on one tournament, not causes.
 

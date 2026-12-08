@@ -2,6 +2,29 @@
 
 Newest first. Each entry gives the date, the decision, the options that were on the table, and why. Add an entry in the same pull request as the change it decides. Decisions made before this log started are recorded in [roadmap_to_deployment.md](roadmap_to_deployment.md) and [dataset_finalization_report_2026-07-12.md](dataset_finalization_report_2026-07-12.md).
 
+## 2026-12-08: How the matcher's precision is measured (fixed before the sample was drawn)
+
+- **Decision:** measure the precision of the Wikidata matcher's automatic matches on a random sample checked by hand:
+  - **Population:** players in the 48 final squads whose first Wikidata match was automatic (score 85 or more and a 20-point lead), with the entity the matcher picked, even where it was corrected later. Late replacements and players sent to review are not in it.
+  - **Sample:** 150 players, drawn once with a fixed seed by `scripts/validation/matcher_precision.py --draw`.
+  - **Check:** Tomas opens each Wikidata entity and marks it correct, wrong or unsure, from its birth date, position, clubs and photo against the squad list.
+  - **Result:** precision = correct / (correct + wrong) with a 95% Wilson interval, plus a worst case that counts every unsure as wrong.
+- **Options:** check every automatic match; check only the ones the identity tests flag; or sample.
+- **Why:** the identity tests compare birth dates and positions with a second source, which catches namesakes whose facts differ, but they give no accuracy figure. A random sample gives one. The five corrected matches stay in the population, because the question is how good the rule was, not how good the data is now.
+
+## 2026-12-08: How the forecasts are tested on past World Cups (fixed before running it)
+
+- **Decision:** test the unchanged forecast model on the 2014, 2018 and 2022 World Cups as well as 2026, with this plan, written before any backtest was run:
+  - **Model:** the same symmetric ordered logit on the Elo gap and the home flag, refitted for each tournament on every international from 1994-01-01 to the eve of that tournament. Nothing about the model, its features or its training window changes.
+  - **Test sets:** the 64 matches of each of 2014, 2018 and 2022, and the 104 of 2026; 296 in all. Each match is forecast from both teams' Elo just before it, as in 2026.
+  - **Scores:** ranked probability score (the headline), log loss, Brier score and accuracy, per tournament and pooled, each with a 95% bootstrap interval over matches, against the draw-rate-only and one-third-each baselines, with paired gaps.
+  - **Calibration:** pooled over the 296 matches, in the same 0.2-wide bands as before, with 95% Wilson intervals, and a chart.
+  - **Recalibration, tested walk-forward:** a two-parameter correction (a slope on the model's score and a new cut point) is fitted on earlier World Cups only and applied to the next one: 2014 for 2018, 2014–2018 for 2022, 2014–2022 for 2026. It replaces the model only if its pooled RPS gain on those 232 matches has a 95% interval that excludes zero.
+  - **Variants tried:** two (the model as it is, and the recalibrated one). Euros and Copas are left out.
+- **Options:** pool past World Cups only; add Euros and Copas; tune the model (training window, K-factors) on past tournaments.
+- **Why:** 104 matches give wide intervals, and the 40–60% band looked underconfident. More World Cups test the model where it is used. Tuning on the same tournaments that score it would overstate how good it is, so the model stays fixed and the one correction is judged only on tournaments it was not fitted to.
+- **Result:** pooled RPS 0.190 (95% interval 0.175–0.207) against 0.238 for the draw-rate-only baseline over 296 matches; the model beat both baselines on every tournament, by least in 2022. The 40–60% band was underconfident again when pooled (49% forecast, 60% happened, interval 52–68%), because the model expects more draws than World Cups have. The walk-forward recalibration did not help (RPS gap +0.0015, interval −0.0015 to +0.0046) and was not adopted.
+
 ## 2026-12-07: Tag the pre-polish state as `v1-original`
 
 - **Decision:** tag commit `ef94d6b` (the last merge before the December polish) as `v1-original`, and add new analysis results next to the old ones instead of overwriting them.

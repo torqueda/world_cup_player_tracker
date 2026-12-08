@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 544" width="640" height="544" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Calibration of the match forecasts, four World Cups pooled</title>
+<desc id="desc">Each dot is a band of forecast probabilities: its mean forecast against the share of those results that happened, with a 95% interval. Points on the diagonal are perfectly calibrated.</desc>
+<rect width="640" height="544" fill="#ffffff"/>
+<text x="72" y="24" font-size="16" font-weight="600" fill="#191919">How often forecast results happened</text>
+<text x="72" y="43" font-size="12" fill="#666666">2014, 2018, 2022 and 2026 World Cups, 296 matches, three forecasts each.</text>
+<text x="72" y="60" font-size="12" fill="#666666">Bars are 95% intervals. On the dashed line, forecasts would be perfectly calibrated.</text>
+<line x1="72" y1="472.0" x2="608" y2="472.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="476.0" font-size="12" fill="#666666" text-anchor="end">0%</text>
+<text x="72.0" y="492" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="72" y1="393.6" x2="608" y2="393.6" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="397.6" font-size="12" fill="#666666" text-anchor="end">20%</text>
+<text x="179.2" y="492" font-size="12" fill="#666666" text-anchor="middle">20%</text>
+<line x1="72" y1="315.2" x2="608" y2="315.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="319.2" font-size="12" fill="#666666" text-anchor="end">40%</text>
+<text x="286.4" y="492" font-size="12" fill="#666666" text-anchor="middle">40%</text>
+<line x1="72" y1="236.8" x2="608" y2="236.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="240.8" font-size="12" fill="#666666" text-anchor="end">60%</text>
+<text x="393.6" y="492" font-size="12" fill="#666666" text-anchor="middle">60%</text>
+<line x1="72" y1="158.4" x2="608" y2="158.4" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="162.4" font-size="12" fill="#666666" text-anchor="end">80%</text>
+<text x="500.8" y="492" font-size="12" fill="#666666" text-anchor="middle">80%</text>
+<line x1="72" y1="80.0" x2="608" y2="80.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="84.0" font-size="12" fill="#666666" text-anchor="end">100%</text>
+<text x="608.0" y="492" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<line x1="72" y1="472" x2="608" y2="80" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="143.0" y1="434.7" x2="143.0" y2="396.3" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="143.0" cy="418.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Forecasts 0%–20%: 190 forecasts, mean 13.2%, happened 13.7% (95% interval 9.5%–19.3%)</title></circle>
+<text x="133.0" y="422.4" font-size="12" fill="#191919" text-anchor="end">n = 190</text>
+<line x1="225.5" y1="388.1" x2="225.5" y2="357.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="225.5" cy="373.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Forecasts 20%–40%: 457 forecasts, mean 28.6%, happened 25.2% (95% interval 21.4%–29.3%)</title></circle>
+<text x="235.5" y="377.4" font-size="12" fill="#191919" text-anchor="start">n = 457</text>
+<line x1="336.9" y1="269.6" x2="336.9" y2="207.2" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="336.9" cy="237.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Forecasts 40%–60%: 142 forecasts, mean 49.4%, happened 59.9% (95% interval 51.6%–67.6%)</title></circle>
+<text x="326.9" y="241.3" font-size="12" fill="#191919" text-anchor="end">n = 142</text>
+<line x1="435.1" y1="229.6" x2="435.1" y2="155.4" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="435.1" cy="188.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Forecasts 60%–80%: 83 forecasts, mean 67.7%, happened 72.3% (95% interval 61.8%–80.8%)</title></circle>
+<text x="425.1" y="192.6" font-size="12" fill="#191919" text-anchor="end">n = 83</text>
+<line x1="526.3" y1="320.5" x2="526.3" y2="152.4" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="526.3" cy="227.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Forecasts 80%–100%: 16 forecasts, mean 84.8%, happened 62.5% (95% interval 38.6%–81.5%)</title></circle>
+<text x="536.3" y="231.0" font-size="12" fill="#191919" text-anchor="start">n = 16</text>
+<text x="340.0" y="520" font-size="13" fill="#191919" text-anchor="middle">Mean forecast probability in the band</text>
+<text transform="translate(20 276.0) rotate(-90)" font-size="13" fill="#191919" text-anchor="middle">Share that happened</text>
+</svg>

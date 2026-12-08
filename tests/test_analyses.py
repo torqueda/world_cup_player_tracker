@@ -6,6 +6,7 @@ When an output test fails after a data change, rerun
     python scripts/analysis/team_strength.py
     python scripts/analysis/win_factors.py
     python scripts/analysis/photo_correlates.py
+    python scripts/analysis/forecast_backtest.py
 in that order and commit the outputs. If the squads changed, first rerun
     python scripts/analysis/market_values.py PLAYERS_CSV_GZ PLAYER_VALUATIONS_CSV_GZ
 with transfermarkt-datasets' players and player_valuations files.
@@ -43,6 +44,7 @@ strength = load_script("team_strength")
 win_factors = load_script("win_factors")
 photos = load_script("photo_correlates")
 market = load_script("market_values")
+backtest = load_script("forecast_backtest")
 
 
 # Elo ---------------------------------------------------------------------------
@@ -174,6 +176,25 @@ def test_win_factors_are_current() -> None:
 
 def test_photo_correlates_are_current() -> None:
     assert_same(regenerated(photos.build()), committed("photo_correlates_2026"), "photo_correlates_2026")
+
+
+def test_forecast_backtest_is_current() -> None:
+    payload, svg = backtest.build()
+    assert_same(regenerated(payload), committed("forecast_backtest"), "forecast_backtest")
+    assert svg == backtest.CHART.read_text(encoding="utf-8"), "forecast_calibration_pooled.svg is out of date"
+
+
+def test_backtest_agrees_with_the_2026_forecasts() -> None:
+    payload = committed("forecast_backtest")
+    assert [t["matches"] for t in payload["tournaments"]] == [64, 64, 64, 104]
+    rps = {t["tournament"]: next(s for s in t["scores"] if s["forecast"] == "elo_model")["ranked_probability_score"]
+           for t in payload["tournaments"]}
+    published = next(s for s in committed("match_forecasts_2026")["scores"] if s["forecast"] == "elo_model")
+    assert rps["2026"] == pytest.approx(published["ranked_probability_score"], abs=1e-4)
+    # Each tournament's model is trained only on matches before it starts.
+    for t in payload["tournaments"]:
+        first = min(m["date"] for m in payload["matches"] if m["tournament"] == t["tournament"])
+        assert t["trained_on"]["to_before"] <= first
 
 
 def test_forecasts_cover_every_match_once() -> None:

@@ -1,6 +1,6 @@
 # How AI coding tools were used
 
-A short, factual record. The full case study, with the moments AI output was wrong and how it was caught, is in [presentation/world_cup_tracker_ai_case_study_draft.md](../presentation/world_cup_tracker_ai_case_study_draft.md) (being finished).
+A short, factual record. The one-page case study, with the moments AI output was wrong and how they were caught, is [presentation/ai_case_study.md](../presentation/ai_case_study.md).
 
 ## The workflow
 

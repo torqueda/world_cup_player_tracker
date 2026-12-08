@@ -7,7 +7,7 @@ This is the reference for every statistical model and matching rule in the track
 | # | Model | Question it answers | Unit | Output | Shown on the site? |
 |---|---|---|---|---|---|
 | 1 | [Elo ratings](#1-elo-ratings) | How strong was each team going into each match? | Every international, 1872–2026 (47,033 matches) | `team_strength_2026.json` | Indirectly (as an input to *What goes with winning*) |
-| 2 | [Match forecast: symmetric ordered logit](#2-match-forecast-symmetric-ordered-logit) | What were the pre-match win, draw and loss chances of each 2026 match? | Trained on 28,252 matches (1994 to the eve of the tournament), tested on the 104 matches of 2026 | `match_forecasts_2026.json` | No |
+| 2 | [Match forecast: symmetric ordered logit](#2-match-forecast-symmetric-ordered-logit) | What were the pre-match win, draw and loss chances of each 2026 match? | Trained on 28,252 matches (1994 to the eve of the tournament), tested on the 104 matches of 2026, and backtested on 2014, 2018 and 2022 (296 matches in all) | `match_forecasts_2026.json`, `forecast_backtest.json` | No |
 | 3 | [Win factors](#3-win-factors-what-went-with-winning) | Did squad age, caps, big-five league players or market value go with winning, once team strength is known? | The 104 matches of 2026, and the 48 teams | `win_factors_2026.json` | Yes: Analysis › *What goes with winning* |
 | 4 | [Photo correlates: logistic regression](#4-photo-correlates-who-has-a-photo) | Which traits go with a player having a Wikimedia Commons photo? | The 1,248 players in the final squads | `photo_correlates_2026.json` | Yes: Analysis › *Who has a photo* |
 | 5 | [Entity matching](#5-entity-matching-players-to-wikidata-and-transfermarkt) | Which Wikidata entry and which Transfermarkt player is each squad player? | 1,248 squad players | `player_wikidata_matching/`, `market_values_2026.json` | Yes: every player panel, and the Methodology page |
@@ -122,9 +122,35 @@ The paired gap between the Elo model and the draw-rate baseline is 0.077 in RPS 
 
 How to read it: a well-calibrated forecaster's "50%" happens about half the time. The 40–60% band is the one clear miss: results the model rated near a coin flip happened two times in three. With 42 forecasts, a 95% (Wilson) interval on that 66.7% is 52–79%, which just excludes 49%, so it is suggestive, not conclusive. The model was underconfident in the middle of the range. The top band leans the other way (84% forecast, 73% happened), but on 11 forecasts that is noise.
 
+**Tested on four World Cups** (`scripts/analysis/forecast_backtest.py`, output `forecast_backtest.json`). 104 matches give wide intervals, so the same model was refitted before each of the 2014, 2018 and 2022 World Cups, on every international from 1994 to that tournament's eve, and scored on its 64 matches. The plan, including the one correction allowed, was written into the decision log before the first run.
+
+| World Cup | Matches | Model RPS (95% interval) | Draw rate only | One third each | Gain over draw rate only (95% interval) | Accuracy |
+|---|---|---|---|---|---|---|
+| 2014 | 64 | 0.188 (0.161–0.217) | 0.240 | 0.244 | 0.052 (0.021–0.081) | 61% |
+| 2018 | 64 | 0.206 (0.175–0.241) | 0.240 | 0.244 | 0.034 (−0.001–0.067) | 56% |
+| 2022 | 64 | 0.226 (0.183–0.273) | 0.236 | 0.239 | 0.011 (−0.036–0.054) | 53% |
+| 2026 | 104 | 0.160 (0.137–0.184) | 0.237 | 0.239 | 0.077 (0.049–0.103) | 65% |
+| **Pooled** | **296** | **0.190 (0.175–0.207)** | **0.238** | **0.241** | **0.048 (0.030–0.064)** | **60%** |
+
+How to read it: the model beats both no-information baselines on every tournament, and clearly so when pooled. But **2026 was its best tournament, not a typical one**: the pooled RPS (0.190) is the fairer headline. 2022 (Saudi Arabia over Argentina, Japan over Germany and Spain, Morocco to the semi-finals) was barely better than knowing the draw rate. The coefficients barely move between training windows (Elo 0.510–0.516 per 100 points, cut 0.650–0.656), so the model is stable; the tournaments differ in how predictable they were.
+
+**Pooled calibration, 296 matches** (chart: `data/processed/analysis/forecast_calibration_pooled.svg`):
+
+| Forecast band | Forecasts | Mean forecast | Share that happened (95% interval) |
+|---|---|---|---|
+| 0–20% | 190 | 13.2% | 13.7% (9.5–19.3%) |
+| 20–40% | 457 | 28.6% | 25.2% (21.4–29.3%) |
+| **40–60%** | **142** | **49.4%** | **59.9% (51.6–67.6%)** |
+| 60–80% | 83 | 67.7% | 72.3% (61.8–80.8%) |
+| 80–100% | 16 | 84.8% | 62.5% (38.6–81.5%) |
+
+The 40–60% miss seen in 2026 holds across four tournaments: results given about even odds happened six times in ten, and the interval excludes 49%. Behind it are two linked patterns: the model expects more draws than World Cups produce (25.9% forecast, 22.0% happened), and favourites win more often than forecast. The model learns its draw rate from all internationals, friendlies included, and World Cup matches are drawn less often.
+
+**The correction, tested walk-forward.** A two-parameter recalibration (a slope on the model's score and a new cut point) was fitted on earlier World Cups only and applied to the next: 2014 for 2018, 2014–2018 for 2022, 2014–2022 for 2026. It learned the pattern above (the cut point fell from 0.65 to about 0.50, fewer draws), but it did not forecast better: its RPS on those 232 matches was 0.1924 against the model's 0.1909, a gap of +0.0015 (95% interval −0.0015 to +0.0046). By the rule fixed in advance it was **not adopted**. The miscalibration is real but small in RPS terms, and 64–192 matches are too few to estimate a correction that beats it.
+
 **Limits.**
 
-- 104 matches give wide intervals (accuracy 56–74%). Testing on the 2014, 2018 and 2022 World Cups, with training data ending before each one, is the planned next step (P1 in the polish brief).
+- Even pooled, 296 matches leave intervals of about ±0.016 on RPS. Euros and Copas would add more and were left out by choice.
 - Two features only. Squad information (model 3) was tested as an addition and did not clearly improve forecasts.
 - The forecasts are a model's, not betting odds or an official rating.
 
@@ -228,7 +254,7 @@ Not a statistical model, but a scored decision rule, and its errors flow into ev
 
 **What went wrong, and how it was caught.** Five auto-accepted players (Alisson, Liam Kelly, Ross Stewart, Jorge Sánchez, Kim Tae-hyeon) had been matched to a **namesake**: another footballer with the same name, same occupation, often a plausible club. They passed every internal consistency check, because the wrong record was consistent with itself. They were caught only by comparing birth dates and positions with a second, independent source (Wikipedia's final squads, which follow FIFA's lists). `tests/test_player_identity.py` now runs that comparison on every player, and every disagreement must be listed in `data/quality/identity_review.csv`.
 
-**How to read it.** The rule's weakness is that it scores "is a footballer from this country" heavily, and a namesake can score just as well. There is no precision figure yet; at least 5 of the matcher's original picks were wrong. Measuring precision on a hand-checked random sample is the planned next step (P1).
+**How to read it.** The rule's weakness is that it scores "is a footballer from this country" heavily, and a namesake can score just as well. There is no precision figure yet; at least 5 of the matcher's original picks were wrong. A random sample of 150 of the 1,126 automatic matches in the final squads is being checked by hand (`scripts/validation/matcher_precision.py`, sheet `data/quality/matcher_precision_sample.csv`).
 
 ### Transfermarkt linking (`scripts/analysis/market_values.py`)
 
@@ -243,7 +269,8 @@ Linked on birth date, name similarity, citizenship and club, in three tiers (bir
 - `tests/test_analyses.py` rebuilds every analysis output and fails if a committed file no longer follows from the code and the data. It also checks the symmetric ordered logit against statsmodels' `OrderedModel`.
 - `tests/test_player_identity.py` compares each active player with a second source (birth date in Wikipedia's final squads; goalkeeper matched to a goalkeeper).
 - `notebooks/ordered_logit_from_scratch.ipynb` re-derives model 2 independently of statsmodels and asserts it lands on the published numbers.
-- Baselines are always reported: model 2 against two no-information forecasts, model 3 against Elo alone, model 4 with cross-validated AUC.
+- Baselines are always reported: model 2 against two no-information forecasts, on four World Cups, model 3 against Elo alone, model 4 with cross-validated AUC.
+- Evaluation plans are written into `docs/decision_log.md` before they are run, with the number of variants tried.
 
 ## How to reproduce
 
@@ -252,14 +279,15 @@ Linked on birth date, name similarity, citizenship and club, in three tiers (bir
 .venv/bin/python scripts/analysis/team_strength.py      # models 1 and 2
 .venv/bin/python scripts/analysis/win_factors.py        # model 3
 .venv/bin/python scripts/analysis/photo_correlates.py   # model 4
+.venv/bin/python scripts/analysis/forecast_backtest.py  # model 2 on 2014, 2018, 2022 and 2026
 .venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m pytest
 ```
 
-All four write byte-identical copies of the committed outputs (checked on 2026-12-07 with numpy 2.5.5, scipy 1.18.1 and statsmodels 0.15.0). `market_values.py` needs the full Transfermarkt tables and is only rerun when the squads change.
+All of them write byte-identical copies of the committed outputs (checked on 2026-12-07 with numpy 2.5.5, scipy 1.18.1 and statsmodels 0.15.0). `market_values.py` needs the full Transfermarkt tables and is only rerun when the squads change.
 
 ## Open questions an interviewer might ask
 
 - *Why not a Poisson goals model (Dixon-Coles)?* It forecasts scorelines, which the site does not need, and it needs attack and defence ratings per team. Elo plus an ordered logit gives win, draw and loss directly from one rating, with two parameters.
 - *Why fit on 1994 onward and not only on World Cups?* Fewer than 1,000 World Cup finals matches were played before 2026; 28,252 internationals pin the coefficients down far more tightly, and the home flag and K-factors handle the differences between match types. Whether World Cup matches behave differently is what the past-tournament test (P1) will show.
 - *Is 65% accuracy good?* Always picking the first-named team would get 48% on these matches (50 of 104), and the baselines in the table get 29%. Accuracy throws away the probabilities, though, which is why RPS is the headline.
-- *Why is the model underconfident at 40–60%?* Possibly World Cup favourites convert more reliably than the average international (friendlies dilute the training data), or just noise on 42 forecasts. A recalibration fitted on 2014 and 2018 and tested on 2022 would tell the two apart.
+- *Why is the model underconfident at 40–60%?* Across four World Cups it forecast more draws than happened (26% against 22%), so favourites won more often than forecast. The likely reason is the training data: friendlies and minor tournaments are drawn more often than World Cup matches. A correction fitted on earlier World Cups learned that, but did not improve forecasts of later ones, so the model was left as it is. A World Cup flag in the model itself is the next thing to try.
