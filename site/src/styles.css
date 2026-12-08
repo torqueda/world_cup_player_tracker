@@ -799,13 +799,13 @@ h4,
 
 .section-heading {
   margin: 0 0 1rem;
-  font-size: var(--step-3);
+  font-size: 1.375rem; /* 22 px: a step above --step-3 so sections stand apart */
   letter-spacing: 0; /* monospace: no negative tracking */
 }
 
 .subsection-heading {
   margin: 1.5rem 0 0.75rem;
-  font-size: var(--step-2);
+  font-size: 1.125rem; /* 18 px */
   color: var(--field);
 }
 
@@ -2608,7 +2608,7 @@ button.bracket-team-active:hover {
 
 .page-header-title {
   margin: 0.35rem 0 0;
-  font-size: var(--step-5);
+  font-size: 2.25rem; /* 36 px, raised with the section headings */
   line-height: 1.05;
   letter-spacing: 0; /* monospace: no negative tracking */
   font-weight: 800;
@@ -3559,6 +3559,14 @@ button.bracket-team-active:hover {
   }
 }
 
+/* Laptops: the links share the bar's width, so it has no empty tail. */
+@media (min-width: 768px) {
+  .section-nav-link {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
 .section-nav-link {
   padding: 0.4rem 0.7rem;
   border-radius: 0;
@@ -4147,4 +4155,163 @@ textarea:focus-visible,
 .back-link a {
   color: var(--accent);
   font-weight: 600;
+}
+
+/* Calibration chart on the Match forecasts page */
+/* Match forecasts page: wider text than the site's 52ch, since the panels
+   here are full width and the empty right half read as a gap. */
+.forecasts-page {
+  --measure: 120ch;
+}
+
+@media (min-width: 768px) {
+  .metrics-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Calibration: heading, note and chart on the left; the table and the
+   reading of it on the right. */
+.calibration-layout {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .calibration-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  }
+
+  .calibration-side {
+    padding-top: 0.35rem;
+  }
+}
+
+.calibration-figure {
+  margin: 0;
+  max-width: 640px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.calibration-side .subsection-heading {
+  margin-top: 0;
+}
+
+.calibration-side .insight-note {
+  margin-top: 1.25rem;
+}
+
+/* The 2026 matches: the table on the left, the biggest surprises in a column
+   beside it on laptops; below it on narrower screens. */
+.forecast-layout {
+  display: grid;
+  gap: 1.5rem 3rem;
+  grid-template-areas: "table" "side";
+}
+
+.forecast-layout > .forecast-table {
+  grid-area: table;
+  min-width: 0;
+}
+
+.forecast-surprises {
+  grid-area: side;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.forecast-surprises .subsection-heading,
+.forecast-surprises .metric-card {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .forecast-surprises {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .forecast-surprises .subsection-heading {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .forecast-layout {
+    grid-template-columns: max-content minmax(14rem, 1fr);
+    grid-template-areas: "table side";
+  }
+
+  /* The surprises column sets the row's height; the table, which scrolls,
+     takes exactly that height instead of stopping short of it. */
+  .forecast-layout > .forecast-table {
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+  }
+}
+
+/* Method: two independent columns so their heights even out; the source
+   facts close the shorter one. */
+.method-cols {
+  display: grid;
+  gap: 0.6rem 2.5rem;
+}
+
+.method-cols .definition-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .method-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.method-source .source-note {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.method-source .source-note-facts {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.calibration-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calibration-tick,
+.calibration-label {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.calibration-label {
+  fill: var(--text);
+}
+
+.calibration-axis {
+  font-size: 13px;
+  fill: var(--text);
+}
+
+.forecast-match {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5em;
+}
+
+.forecast-score {
+  font-variant-numeric: tabular-nums;
 }

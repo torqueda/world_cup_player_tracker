@@ -67,8 +67,16 @@ export const router = createBrowserRouter([
               { path: "players", element: <PlayersRoute /> },
               { path: "matches", element: <AnalysisMatchesRoute /> },
               { path: "compare", element: <CompareRoute /> },
-              // These two read the analysis files, so they load on first visit
+              // These read the analysis files, so they load on first visit
               // instead of adding them to every page's download.
+              {
+                path: "forecasts",
+                lazy: async () => ({
+                  Component: (
+                    await loadRoute(() => import("@/routes/analysis/forecasts-route"), pendingAddress)
+                  ).ForecastsRoute,
+                }),
+              },
               {
                 path: "what-wins",
                 lazy: async () => ({

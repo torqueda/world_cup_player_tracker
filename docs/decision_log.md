@@ -2,6 +2,14 @@
 
 Newest first. Each entry gives the date, the decision, the options that were on the table, and why. Add an entry in the same pull request as the change it decides. Decisions made before this log started are recorded in [roadmap_to_deployment.md](roadmap_to_deployment.md) and [dataset_finalization_report_2026-07-12.md](dataset_finalization_report_2026-07-12.md).
 
+## 2026-12-08: A Match forecasts page on the site (to be kept or dropped after review)
+
+- **Decision:** add Analysis › *Match forecasts*: the scores on four World Cups, the pooled calibration chart, and every 2026 match's pre-match probabilities next to its result, sortable to find the surprises. It reads `match_forecasts_2026.json` and `forecast_backtest.json` and loads on first visit, like the other model pages.
+- **Options:** publish the model's track record on the site; or keep it in the repository and README only.
+- **Why:** a forecast is only credible with its record next to it, including the misses (the 40–60% band, the weak 2022). Tomas reviews the page before it ships.
+- **Layout, after Tomas's first review:** the calibration table sits beside the chart instead of folded away, the match table hugs its content in larger type under a dark header, and the method section says what it covers. Across the site, section headings went from 20 to 22 px, subsection headings from 16 to 18 px and page titles from 32 to 36 px, so one section's end and the next one's start are easier to see.
+- **Second review:** text on this page runs up to 120 characters a line instead of the site's 52, a fourth key figure (draws forecast against draws that happened) fills the score row, the reading of the calibration chart moved under its table, the five biggest surprises sit in a column beside the match table, and the method's two columns were balanced with the source facts closing the shorter one. On every Analysis page the page links now share the width of their bar.
+
 ## 2026-12-08: How the matcher's precision is measured (fixed before the sample was drawn)
 
 - **Decision:** measure the precision of the Wikidata matcher's automatic matches on a random sample checked by hand:

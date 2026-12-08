@@ -86,7 +86,7 @@ Tested on four World Cups, the forecast model beats both baselines on each and p
 
 The forecasts are a model's, not betting odds or an official rating, and the other two analyses are associations on one tournament, not causes.
 
-What the site shows: the win factors (Analysis › *What goes with winning*, from `win_factors_2026.json`, which includes each team's pre-tournament Elo) and the photo analysis (Analysis › *Who has a photo*, from `photo_correlates_2026.json`). It does not show the match-by-match forecasts in `match_forecasts_2026.json` or the before-and-after Elo table in `team_strength_2026.json`; those are in the repository only.
+What the site shows: the match forecasts (Analysis › *Match forecasts*: every 2026 match's pre-match probabilities next to its result, the scores on four World Cups and the calibration chart, from `match_forecasts_2026.json` and `forecast_backtest.json`), the win factors (Analysis › *What goes with winning*, from `win_factors_2026.json`, which includes each team's pre-tournament Elo) and the photo analysis (Analysis › *Who has a photo*, from `photo_correlates_2026.json`). The before-and-after Elo table in `team_strength_2026.json` is in the repository only.
 
 ## Repository Layout
 
@@ -165,7 +165,7 @@ Stable internal IDs are the join keys. Do not replace them with external IDs suc
    - `Squads` (`/national-teams`): sortable rosters with coach, captain, caps, and stage reached;
    - `Matches` (`/matches`): an interactive knockout bracket (click a team to trace its path) and every result grouped by stage, and by group within the group stage;
    - `Leaders` (`/stats`): leaderboards for goals, assists, goals plus assists, discipline, minutes, and goalkeeper saves, in totals or per 90, and a sortable team table;
-   - `Analysis` (`/insights`): an index of eight pages, one per question: squad make-up, where players come from, clubs and leagues, player efficiency, matches and venues, a two-team comparison, what goes with winning, and who has a photo. The last two read the files in `data/processed/analysis/` written by `scripts/analysis/`;
+   - `Analysis` (`/insights`): an index of nine pages, one per question: squad make-up, where players come from, clubs and leagues, player efficiency, matches and venues, a two-team comparison, the match forecasts, what goes with winning, and who has a photo. The last three read the files in `data/processed/analysis/` written by `scripts/analysis/`;
    - `Methodology` (`/sources`, under More): source attributions, how the dataset is built and checked, coverage counts, the data-quality dashboard, and the change log;
    - clicking any player name opens a detail panel with their photo and its attribution, bio, club, pre-tournament caps and goals, and tournament statistics.
 5. The site is live on Netlify (https://worldcupplayertracker.netlify.app/). The post-final refresh ran on 2026-08-19, so the dataset covers the whole tournament.

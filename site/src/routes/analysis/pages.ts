@@ -39,6 +39,11 @@ export const ANALYSIS_PAGES: AnalysisPageInfo[] = [
     question: "How do two squads and their tournaments compare side by side?",
   },
   {
+    slug: "forecasts",
+    label: "Match forecasts",
+    question: "How well did a model of Elo ratings forecast each match, at this World Cup and the three before?",
+  },
+  {
     slug: "what-wins",
     label: "What goes with winning",
     question: "Did rating, squad value, top-league players, age or caps go with winning matches?",

@@ -38,16 +38,18 @@ export function AnalysisPage({
   slug,
   intro,
   actions,
+  className,
   children,
 }: {
   slug: string;
   intro: ReactNode;
   actions?: ReactNode;
+  className?: string;
   children: ReactNode;
 }) {
   const page = ANALYSIS_PAGES.find((item) => item.slug === slug);
   return (
-    <div className="page-stack">
+    <div className={className ? `page-stack ${className}` : "page-stack"}>
       <p className="back-link">
         <Link to={ANALYSIS_BASE}>
           <span aria-hidden="true">← </span>All analysis pages
