@@ -197,6 +197,18 @@ def test_backtest_agrees_with_the_2026_forecasts() -> None:
         assert t["trained_on"]["to_before"] <= first
 
 
+def test_matcher_precision_follows_from_the_checked_sample() -> None:
+    import csv
+
+    with (REPO / "data/quality/matcher_precision_sample.csv").open(encoding="utf-8-sig", newline="") as fh:
+        verdicts = [row["verdict"].strip().lower() for row in csv.DictReader(fh)]
+    result = committed("matcher_precision")
+    assert result["sample"] == len(verdicts) == 150
+    assert result["verdicts"] == {v: verdicts.count(v) for v in ("correct", "wrong", "unsure")}
+    judged = result["verdicts"]["correct"] + result["verdicts"]["wrong"]
+    assert result["precision"] == pytest.approx(result["verdicts"]["correct"] / judged, abs=1e-4)
+
+
 def test_forecasts_cover_every_match_once() -> None:
     forecasts = committed("match_forecasts_2026")["matches"]
     matches = json.loads((REPO / "data/processed/app_exports/matches.json").read_text(encoding="utf-8"))

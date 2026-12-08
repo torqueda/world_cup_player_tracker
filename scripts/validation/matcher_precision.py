@@ -43,7 +43,7 @@ from check_player_identity import linked_players  # noqa: E402
 
 MATCHER_OUTPUT = REPO_ROOT / "data/processed/player_wikidata_matching/players_wikidata_enriched.csv"
 SHEET = REPO_ROOT / "data/quality/matcher_precision_sample.csv"
-RESULT = REPO_ROOT / "data/quality/matcher_precision.json"
+RESULT = REPO_ROOT / "data/processed/analysis/matcher_precision.json"  # the Methodology page reads it
 AUTO = "wikidata_auto_match_high"
 SAMPLE_SIZE = 150
 SEED = 20261208
@@ -119,9 +119,12 @@ def score() -> None:
     counts = {v: verdicts.count(v) for v in VERDICTS}
     judged = counts["correct"] + counts["wrong"]
     people = population()
+    current = {p["player_id"]: p["current_qid"] for p in people}
+    wrong_rows = [r for r, v in zip(rows, verdicts) if v == "wrong"]
     result = {
         "what": "Precision of the Wikidata matcher's automatic matches (score 85 or more and a 20-point lead), on a "
-                "random sample of the final-squad players it matched automatically, checked by hand.",
+                "random sample of the final-squad players it matched automatically, each checked against its Wikidata "
+                "entity and FIFA's squad list.",
         "plan": "Fixed before the sample was drawn; see scripts/validation/matcher_precision.py and "
                 "docs/decision_log.md, 2026-12-08.",
         "population": len(people),
@@ -131,9 +134,10 @@ def score() -> None:
         "precision": round(counts["correct"] / judged, 4),
         "precision_ci95": wilson(counts["correct"], judged),
         "precision_worst_case": round(counts["correct"] / len(rows), 4),
+        "wrong_since_corrected": sum(current[r["player_id"]] != r["matcher_qid"] for r in wrong_rows),
         "wrong": [{"sample_no": r["sample_no"], "display_name": r["display_name"], "team": r["team"],
-                   "matcher_qid": r["matcher_qid"], "note": r["note"]}
-                  for r, v in zip(rows, verdicts) if v == "wrong"],
+                   "matcher_qid": r["matcher_qid"], "current_qid": current[r["player_id"]], "note": r["note"]}
+                  for r in wrong_rows],
     }
     RESULT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lo, hi = result["precision_ci95"]

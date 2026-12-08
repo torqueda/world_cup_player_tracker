@@ -11,6 +11,7 @@ Newest first. Each entry gives the date, the decision, the options that were on 
   - **Result:** precision = correct / (correct + wrong) with a 95% Wilson interval, plus a worst case that counts every unsure as wrong.
 - **Options:** check every automatic match; check only the ones the identity tests flag; or sample.
 - **Why:** the identity tests compare birth dates and positions with a second source, which catches namesakes whose facts differ, but they give no accuracy figure. A random sample gives one. The five corrected matches stay in the population, because the question is how good the rule was, not how good the data is now.
+- **Result:** 147 of 150 correct, 3 wrong, none unsure: precision 98.0% (95% interval 94.3–99.3%). All three wrong ones were namesakes and had already been corrected in the data. Tomas gave every verdict himself; he then had an LLM (Codex) proofread the sheet, which changed no verdicts, and write the evidence notes. The figure is in the README and on the Methodology page.
 
 ## 2026-12-08: How the forecasts are tested on past World Cups (fixed before running it)
 

@@ -1,0 +1,45 @@
+{
+  "what": "Precision of the Wikidata matcher's automatic matches (score 85 or more and a 20-point lead), on a random sample of the final-squad players it matched automatically, each checked against its Wikidata entity and FIFA's squad list.",
+  "plan": "Fixed before the sample was drawn; see scripts/validation/matcher_precision.py and docs/decision_log.md, 2026-12-08.",
+  "population": 1126,
+  "sample": 150,
+  "seed": 20261208,
+  "verdicts": {
+    "correct": 147,
+    "wrong": 3,
+    "unsure": 0
+  },
+  "precision": 0.98,
+  "precision_ci95": [
+    0.9429,
+    0.9932
+  ],
+  "precision_worst_case": 0.98,
+  "wrong_since_corrected": 3,
+  "wrong": [
+    {
+      "sample_no": "24",
+      "display_name": "Alisson",
+      "team": "Brazil",
+      "matcher_qid": "Q4727251",
+      "current_qid": "Q18237361",
+      "note": "Linked Q4727251 is Alisson Euler de Freitas Castro, a midfielder born 1993-06-25. The squad player is Liverpool goalkeeper Alisson Ramses Becker, born 1992-10-02. Correct Wikidata: https://www.wikidata.org/wiki/Q18237361. Wikidata photo viewed; no reference photo in the CSV for comparison. FIFA source p. 7: https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf#page=7"
+    },
+    {
+      "sample_no": "62",
+      "display_name": "Nuno Mendes",
+      "team": "Portugal",
+      "matcher_qid": "Q3346419",
+      "current_qid": "Q96396963",
+      "note": "Linked Q3346419 is Nuno Alexandre Pereira Mendes, born 1978-04-07, a former defender/midfielder. The squad player is PSG left-back Nuno Alexandre Tavares Mendes, born 2002-06-19. Correct Wikidata: https://www.wikidata.org/wiki/Q96396963. No Wikidata photo; no reference photo in the CSV. FIFA source p. 35: https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf#page=35"
+    },
+    {
+      "sample_no": "126",
+      "display_name": "Jorge Sánchez",
+      "team": "Mexico",
+      "matcher_qid": "Q11073995",
+      "current_qid": "Q24034870",
+      "note": "Linked Q11073995 is Jorge Sanchez, a midfielder born 1993-02-14. The squad player is PAOK defender Jorge Eduardo Sanchez Ramos, born 1997-12-10. Correct Wikidata: https://www.wikidata.org/wiki/Q24034870. No Wikidata photo; no reference photo in the CSV. FIFA source p. 28: https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf#page=28"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import changeLogJson from "@data/change_log.json";
 import metaJson from "@data/meta.json";
+import matcherPrecisionJson from "@analysis/matcher_precision.json";
 import { SourceNote } from "@/components/source-note";
 import { activePlayers, coaches, referees } from "@/lib/data";
 import { PageHeader, MetricCard, Expandable, SortableTable } from "@/components/ui";
@@ -12,6 +13,10 @@ const changeLog = changeLogJson as ChangeLogRow[];
 const meta = metaJson as { counts: Record<string, number>; exported_at?: string };
 
 const dataQuality = buildDataQualitySummary(ANALYTICS_INPUT, meta);
+
+// From scripts/validation/matcher_precision.py: a random sample of the automatic
+// Wikidata matches, each checked against its entity and FIFA's squad list.
+const matcherPrecision = matcherPrecisionJson;
 
 function qualityStatusLabel(status: DataQualityRow["status"]): string {
   return status.replace(/_/g, " ");
@@ -248,7 +253,14 @@ export function SourcesRoute() {
             one. Late replacements were matched only when Wikidata&apos;s date of birth equalled the
             squad list&apos;s, and players the rules could not settle were matched by hand. Birth
             dates were then compared with Wikipedia&apos;s final squad lists, and mismatches are
-            flagged for review.
+            flagged for review. In a random sample of {matcherPrecision.sample} of the{" "}
+            {matcherPrecision.population.toLocaleString("en-US")} automatic matches, each checked against
+            its Wikidata entry and FIFA&apos;s squad list, {formatPct(matcherPrecision.precision, 0)} were
+            the right person (95% interval {formatPct(matcherPrecision.precision_ci95[0], 0)} to{" "}
+            {formatPct(matcherPrecision.precision_ci95[1], 0)}).
+            {matcherPrecision.verdicts.wrong > 0 &&
+              matcherPrecision.wrong_since_corrected === matcherPrecision.verdicts.wrong &&
+              ` The ${matcherPrecision.verdicts.wrong} wrong matches in the sample had already been corrected.`}
           </li>
           <li>
             Tournament statistics were collected at stage checkpoints, and the last refresh covers

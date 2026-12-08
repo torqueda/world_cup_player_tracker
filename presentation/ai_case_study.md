@@ -10,7 +10,7 @@ A public dataset and site for the 2026 World Cup (48 squads, 1,248 players, thei
 
 - **Data pipeline (July–September 2026):** squad ingestion, stable IDs, Wikidata matching, club normalisation and geocoding. 11 commits under Tomas's name. **Tomas:** say how AI tools were used here.
 - **Site and analyses (October–November 2026):** Claude Code worked on separate `claude/*` branches, one pull request per change. Tomas reviewed and merged each pull request. **Tomas:** say what you looked for when reviewing. 67 of the 94 commits on `main` by 2026-11-06 are Claude's, merged through 16 pull requests.
-- **Interview polish (December 2026):** Claude Code drafted the models reference, the from-scratch notebook's code and the past-tournament backtest. Tomas wrote the notebook's explanations, checks the matcher sample by hand, and made every commit and push himself.
+- **Interview polish (December 2026):** Claude Code drafted the models reference, the from-scratch notebook's code and the past-tournament backtest. Tomas wrote the notebook's explanations and made every commit and push himself. He checked all 150 players in the matcher sample himself, then had Codex proofread his verdicts (it changed none; many players had moved clubs since the tournament, so he wanted a second pass) and write the evidence note for each row.
 
 ## The guardrails, and why they don't depend on trusting the AI
 
