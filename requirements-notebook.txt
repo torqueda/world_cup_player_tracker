@@ -1,0 +1,6 @@
+# Runs notebooks/ordered_logit_from_scratch.ipynb (the forecast model re-derived by hand).
+# Install into the project virtualenv:
+#   .venv/bin/pip install -r requirements-notebook.txt
+#   .venv/bin/jupyter lab notebooks/
+-r requirements-analysis.txt
+jupyterlab>=4.0

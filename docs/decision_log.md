@@ -2,6 +2,30 @@
 
 Newest first. Each entry gives the date, the decision, the options that were on the table, and why. Add an entry in the same pull request as the change it decides. Decisions made before this log started are recorded in [roadmap_to_deployment.md](roadmap_to_deployment.md) and [dataset_finalization_report_2026-07-12.md](dataset_finalization_report_2026-07-12.md).
 
+## 2026-12-07: Tag the pre-polish state as `v1-original`
+
+- **Decision:** tag commit `ef94d6b` (the last merge before the December polish) as `v1-original`, and add new analysis results next to the old ones instead of overwriting them.
+- **Options:** tag it; rely on the commit hash; or keep no marker.
+- **Why:** the before-and-after comparison is part of how the project is explained, and a tag is easier to point to than a hash.
+
+## 2026-12-07: Re-derive the forecast model in a notebook, and keep the production code as it is
+
+- **Decision:** `notebooks/ordered_logit_from_scratch.ipynb` writes the symmetric ordered logit's likelihood and gradient by hand in numpy, fits it with `scipy.optimize` (BFGS), and asserts that it reproduces the published coefficients, cut point, standard errors and RPS. `scripts/analysis/ordered_logit.py` is unchanged.
+- **Options:** rewrite the production model in plain numpy and scipy; keep statsmodels and add an independent check; or leave it.
+- **Why:** the production code is already tested against statsmodels' `OrderedModel`, and changing it would change nothing in the outputs. The point of the notebook is a second, independent derivation that can be explained line by line. Result: every published parameter matched to within 0.00005, and the mean RPS over the 104 matches matched (0.1601).
+
+## 2026-12-07: One reference document for the models
+
+- **Decision:** add `docs/MODELS.md`, covering every model and matching rule: setup, inputs and why, results, and how to read them. Every number in it is copied from a committed output.
+- **Options:** expand the README; rely on the scripts' docstrings; or write one model reference.
+- **Why:** the docstrings explain the code but not the results, and the README is about the dataset and the site. The model reference is what someone needs to judge the modelling.
+
+## 2026-12-07: Say in the README which analyses the site shows
+
+- **Decision:** the README now says that the site shows the win factors and the photo analysis, and that the match forecasts and the Elo table are in the repository only. It also opens with the problem, the approach, the metric and the link.
+- **Options:** fix the sentence; or add a forecasts page to the site first.
+- **Why:** the README said the site did not show the analyses "yet", which stopped being true when the *What goes with winning* and *Who has a photo* pages went live on 2026-11-05. A forecasts page is a larger change, listed as optional.
+
 ## 2026-11-05: A technical-report look for the inner pages; Home keeps its landing layout
 
 - **Decision:** the inner pages read like a statistical report: descriptive headings with no small labels above them, one six-step type scale, rules between sections instead of boxes (boxes now mark only what you can interact with, such as filters and the team picker), the green as the only accent, gold only for warnings, and each Analysis section's source facts in a margin column on wide screens. Home keeps its hero, its build story and Archivo, and gains a contents list and a key-counts table that defines "active" and "removed".
